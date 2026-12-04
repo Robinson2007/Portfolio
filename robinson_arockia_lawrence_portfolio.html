@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robinson — AI &amp; Software Engineer</title>
+    <meta name="description"
+        content="Portfolio of Robinson, Artificial Intelligence Undergraduate at Karunya Institute of Technology and Sciences specializing in multimodal AI systems, desktop automation, and machine learning.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#09090b',
+                            900: '#111113',
+                            850: '#161619',
+                            800: '#1e1e22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        /* Subtle Dot Grid Background */
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Executive Card Styling */
+        .pro-card {
+            background-color: #111113;
+            border: 1px solid #27272a;
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .pro-card:hover {
+            border-color: #3f3f46;
+            background-color: #141417;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Smooth Fade-in Reveal */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-blue-500/20 selection:text-blue-300">
+
+    <!-- Subtle Top Ambient Light -->
+    <div
+        class="fixed top-0 inset-x-0 h-[420px] bg-gradient-to-b from-blue-500/[0.06] via-sky-500/[0.02] to-transparent pointer-events-none -z-10">
+    </div>
+
+    <!-- Minimal Sticky Header -->
+    <header class="sticky top-0 z-50 bg-[#09090b]/85 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Name / Monogram -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-zinc-100 group-hover:border-zinc-700 transition">
+                    RL
+                </div>
+                <span class="font-semibold text-sm sm:text-base tracking-tight text-zinc-100">
+                    Robinson
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+                <a href="#about" class="hover:text-zinc-100 transition">About</a>
+                <a href="#experience" class="hover:text-zinc-100 transition">Experience</a>
+                <a href="#projects" class="hover:text-zinc-100 transition">Projects</a>
+                <a href="#skills" class="hover:text-zinc-100 transition">Skills</a>
+                <a href="#contact" class="hover:text-zinc-100 transition">Contact</a>
+            </nav>
+
+            <!-- Primary Header CTA -->
+            <div class="flex items-center gap-3">
+                <a href="mailto:robinson.ar2007@gmail.com"
+                    class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-xs sm:text-sm hover:bg-white transition">
+                    Get in Touch
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-toggle" aria-label="Toggle Menu"
+                    class="md:hidden p-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-[#09090b] border-b border-zinc-800 px-5 py-4 space-y-2.5 text-sm text-zinc-400">
+            <a href="#about" class="mobile-nav-link block py-1.5 hover:text-zinc-100">About</a>
+            <a href="#experience" class="mobile-nav-link block py-1.5 hover:text-zinc-100">Experience</a>
+            <a href="#projects" class="mobile-nav-link block py-1.5 hover:text-zinc-100">Projects</a>
+            <a href="#skills" class="mobile-nav-link block py-1.5 hover:text-zinc-100">Skills</a>
+            <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-zinc-100">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="about" class="pt-20 pb-24 sm:pt-28 sm:pb-32 px-5 sm:px-8 bg-dot-pattern border-b border-zinc-900">
+            <div class="max-w-5xl mx-auto">
+                <!-- Status Badge -->
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300 mb-7">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                    <span>B.Tech Artificial Intelligence &bull; Karunya Institute of Technology and Sciences</span>
+                </div>
+
+                <!-- Headline -->
+                <h1
+                    class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-50 leading-[1.1] max-w-3xl">
+                    Robinson
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="mt-6 text-lg sm:text-xl text-zinc-400 font-normal leading-relaxed max-w-2xl">
+                    AI &amp; Python Software Engineer specializing in real-time multimodal voice assistants, desktop
+                    automation systems, and predictive machine learning pipelines.
+                </p>
+
+                <!-- Primary & Secondary Actions -->
+                <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                    <a href="#projects"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition shadow-sm">
+                        <span>View Selected Work</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </a>
+
+                    <a href="mailto:robinson.ar2007@gmail.com"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:bg-zinc-800 hover:border-zinc-700 transition">
+                        <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Contact Me</span>
+                    </a>
+
+                    <!-- TODO: Replace https://github.com/ with your exact GitHub profile URL (e.g., https://github.com/your-username) -->
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+                        title="GitHub Profile"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800 hover:border-zinc-700 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Key Engineering Highlights Strip -->
+                <div class="mt-14 pt-8 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 uppercase tracking-wider">Core Focus</p>
+                        <p class="mt-1 text-sm font-medium text-zinc-200">Multimodal AI &amp; Desktop Automation</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 uppercase tracking-wider">Primary Stack</p>
+                        <p class="mt-1 text-sm font-medium text-zinc-200">Python 3.14, Gemini Live API, PyQt,
+                            Scikit-Learn</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 uppercase tracking-wider">Location</p>
+                        <p class="mt-1 text-sm font-medium text-zinc-200">Tamil Nadu, India</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & CERTIFICATIONS SECTION -->
+        <section id="experience" class="py-20 sm:py-24 px-5 sm:px-8 border-b border-zinc-900">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12 fade-up">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">Experience &amp; Education
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-zinc-400">Industry internships, specialized AI
+                        certifications, and academic background.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Item 1: AI Intern — ShikshaVertex -->
+                    <div class="pro-card rounded-xl p-6 sm:p-7 fade-up">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-semibold text-zinc-100">AI Intern</h3>
+                                <p class="text-sm font-medium text-blue-400">ShikshaVertex (EDU ShikshaVertex Private
+                                    Limited)</p>
+                            </div>
+                            <div class="sm:text-right">
+                                <span
+                                    class="inline-block font-mono text-xs text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">
+                                    June 29, 2026 – August 30, 2026
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                            Completed hands-on machine learning engineering coursework and built end-to-end predictive
+                            modeling pipelines, including a Real Estate House Price Valuation System and a Student
+                            Performance Prediction Suite with interactive Streamlit deployment.
+                        </p>
+                        <div
+                            class="pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-zinc-500">
+                            <span>Verified Internship Credential</span>
+                            <span class="text-zinc-400">Certificate ID: 5d2c969f-ccc9-4a72-853a-dd36273f20f7</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Generative & Agentic AI Specialization — Evolvix -->
+                    <div class="pro-card rounded-xl p-6 sm:p-7 fade-up">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-semibold text-zinc-100">Generative &amp; Agentic AI
+                                    Specialization</h3>
+                                <p class="text-sm font-medium text-sky-400">Evolvix</p>
+                            </div>
+                            <div>
+                                <span
+                                    class="inline-block font-mono text-xs text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">
+                                    June 2026
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Completed structured training in Large Language Models, agentic tool-use workflows, prompt
+                            engineering, and multimodal AI orchestration for real-time applications.
+                        </p>
+                    </div>
+
+                    <!-- Item 3: B.Tech in Artificial Intelligence — KITS -->
+                    <div class="pro-card rounded-xl p-6 sm:p-7 fade-up">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-semibold text-zinc-100">B.Tech in Artificial Intelligence</h3>
+                                <p class="text-sm font-medium text-zinc-300">Karunya Institute of Technology and
+                                    Sciences (KITS)</p>
+                            </div>
+                            <div>
+                                <span
+                                    class="inline-block font-mono text-xs text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">
+                                    Undergraduate &bull; Present
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Core academic focus on Machine Learning, Python Software Engineering, Computer Vision,
+                            Neural Networks, and Intelligent Systems architecture.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED ENGINEERING PROJECTS SECTION -->
+        <section id="projects" class="py-20 sm:py-24 px-5 sm:px-8 border-b border-zinc-900">
+            <div class="max-w-5xl mx-auto">
+                <!-- Header & Interactive Category Filter -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 fade-up">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">Selected Engineering
+                            Projects</h2>
+                        <p class="mt-2 text-sm sm:text-base text-zinc-400">Production-oriented AI systems, desktop
+                            automation tools, and machine learning pipelines.</p>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div class="inline-flex p-1 rounded-lg bg-zinc-900 border border-zinc-800 self-start sm:self-auto"
+                        role="tablist" aria-label="Project Categories">
+                        <button data-filter="all"
+                            class="filter-tab active px-3.5 py-1.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 transition cursor-pointer">
+                            All
+                        </button>
+                        <button data-filter="ai-systems"
+                            class="filter-tab px-3.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer">
+                            AI Systems
+                        </button>
+                        <button data-filter="ml"
+                            class="filter-tab px-3.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer">
+                            Machine Learning
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2-Column Project Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-container">
+
+                    <!-- Project 1: A.R.O.C.K 2.O (Mark-LVII) -->
+                    <article data-category="ai-systems"
+                        class="project-item pro-card rounded-xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="font-mono text-xs font-medium text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded">
+                                    AI Systems &bull; Flagship
+                                </span>
+                                <span class="font-mono text-xs text-zinc-500">01</span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-semibold text-zinc-100 mb-2.5">
+                                A.R.O.C.K 2.O (Mark-LVII) — Multimodal Desktop AI Assistant
+                            </h3>
+
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                                Production-grade Python desktop assistant integrating Google Gemini Live (<code
+                                    class="font-mono text-xs text-zinc-300 bg-zinc-900 px-1.5 py-0.5 rounded">gemini-3.1-flash-live-preview</code>)
+                                for low-latency bidirectional voice interaction, custom wake-word detection (<code
+                                    class="font-mono text-xs text-zinc-300 bg-zinc-900 px-1.5 py-0.5 rounded">openwakeword</code>),
+                                PyQt/Qt desktop overlay interface, local network telemetry dashboard, and 19+ sandboxed
+                                OS, browser, and file-system automation tools.
+                            </p>
+                        </div>
+
+                        <div
+                            class="pt-4 border-t border-zinc-800/80 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Python 3.14</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Gemini Live API</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">PyQt / Qt</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">OpenWakeWord</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Flask</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: J.A.R.V.I.S. -->
+                    <article data-category="ai-systems"
+                        class="project-item pro-card rounded-xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="font-mono text-xs font-medium text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded">
+                                    AI Systems &bull; Computer Vision
+                                </span>
+                                <span class="font-mono text-xs text-zinc-500">02</span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-semibold text-zinc-100 mb-2.5">
+                                J.A.R.V.I.S. — Vision &amp; Gesture-Controlled Automation Suite
+                            </h3>
+
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                                Modular Python assistant architecture combining a Flask web control interface, MediaPipe
+                                real-time computer vision hand-gesture recognition for touchless laptop navigation, and
+                                automated file-system operations.
+                            </p>
+                        </div>
+
+                        <div
+                            class="pt-4 border-t border-zinc-800/80 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">MediaPipe</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Computer Vision</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Flask</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">OS Automation</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Real Estate House Price Valuation System -->
+                    <article data-category="ml"
+                        class="project-item pro-card rounded-xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="font-mono text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded">
+                                    Machine Learning &bull; Major Project
+                                </span>
+                                <span class="font-mono text-xs text-zinc-500">03</span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-semibold text-zinc-100 mb-2.5">
+                                Real Estate House Price Valuation System
+                            </h3>
+
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                                End-to-end supervised machine learning regression pipeline engineered for property price
+                                forecasting, featuring automated feature preprocessing, model evaluation, and an
+                                interactive Streamlit inference web application.
+                            </p>
+                        </div>
+
+                        <div
+                            class="pt-4 border-t border-zinc-800/80 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Scikit-Learn</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Pandas</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Streamlit</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Regression</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Student Performance Prediction Suite -->
+                    <article data-category="ml"
+                        class="project-item pro-card rounded-xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="font-mono text-xs font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 rounded">
+                                    Machine Learning &bull; Minor Project
+                                </span>
+                                <span class="font-mono text-xs text-zinc-500">04</span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-semibold text-zinc-100 mb-2.5">
+                                Student Performance Prediction Suite
+                            </h3>
+
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                                Data-driven academic analytics and predictive modeling application evaluating key
+                                student performance indicators through statistical feature engineering and interactive
+                                Streamlit visualization.
+                            </p>
+                        </div>
+
+                        <div
+                            class="pt-4 border-t border-zinc-800/80 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Machine Learning</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Data Analytics</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">Streamlit</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL STACK & CORE COMPETENCIES -->
+        <section id="skills" class="py-20 sm:py-24 px-5 sm:px-8 border-b border-zinc-900">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12 fade-up">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">Technical Stack &amp;
+                        Competencies</h2>
+                    <p class="mt-2 text-sm sm:text-base text-zinc-400">Languages, AI frameworks, and engineering tools
+                        used across development workflows.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Category 1: Languages & Core -->
+                    <div class="pro-card rounded-xl p-6 fade-up">
+                        <div class="flex items-center gap-2.5 mb-5">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-blue-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-semibold text-zinc-100">Languages &amp; Core</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Python (3.14)</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">SQL</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">HTML5 / CSS3</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Windows
+                                PowerShell</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: AI & Machine Learning -->
+                    <div class="pro-card rounded-xl p-6 fade-up">
+                        <div class="flex items-center gap-2.5 mb-5">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-semibold text-zinc-100">AI &amp; Machine Learning</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Google Gemini Live
+                                API</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Agentic Tool
+                                Calling</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Scikit-Learn</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Pandas</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">NumPy</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">MediaPipe</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">OpenWakeWord</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Frameworks & Tools -->
+                    <div class="pro-card rounded-xl p-6 fade-up">
+                        <div class="flex items-center gap-2.5 mb-5">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-indigo-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-semibold text-zinc-100">Frameworks &amp; Tools</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">PyQt / Qt</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Flask</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Streamlit</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Git &amp;
+                                GitHub</span>
+                            <span class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800">Blender (3D Asset
+                                &amp; Shader Pipelines)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="pro-card rounded-2xl p-7 sm:p-10 md:p-12 fade-up">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">Get in Touch</h2>
+                        <p class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                            Open to software engineering internships, AI research collaborations, and applied machine
+                            learning opportunities. Reach out directly via email or phone.
+                        </p>
+                    </div>
+
+                    <!-- Direct Contact Grid -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Email Card + Copy Trigger -->
+                        <div
+                            class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div>
+                                <p class="font-mono text-xs text-zinc-500 uppercase">Email</p>
+                                <a href="mailto:robinson.ar2007@gmail.com"
+                                    class="mt-1 block text-sm font-medium text-zinc-100 hover:text-blue-400 transition break-all">
+                                    robinson.ar2007@gmail.com
+                                </a>
+                            </div>
+                            <button id="copy-email-btn" type="button"
+                                class="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-300 transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+
+                        <!-- Phone Card -->
+                        <div
+                            class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div>
+                                <p class="font-mono text-xs text-zinc-500 uppercase">Phone</p>
+                                <a href="tel:+919524944054"
+                                    class="mt-1 block text-sm font-medium text-zinc-100 hover:text-blue-400 transition">
+                                    +91 95249 44054
+                                </a>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-500">Direct / WhatsApp</span>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div
+                            class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div>
+                                <p class="font-mono text-xs text-zinc-500 uppercase">Location</p>
+                                <p class="mt-1 text-sm font-medium text-zinc-100">
+                                    Coimbatore / Karaikudi, Tamil Nadu, India
+                                </p>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-500">IST (UTC +5:30)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MINIMAL COPYRIGHT FOOTER -->
+    <footer class="border-t border-zinc-900 py-8 px-5 sm:px-8">
+        <div
+            class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>&copy; 2026 Robinson. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="#about" class="hover:text-zinc-300 transition">About</a>
+                <a href="#experience" class="hover:text-zinc-300 transition">Experience</a>
+                <a href="#projects" class="hover:text-zinc-300 transition">Projects</a>
+                <!-- TODO: Replace https://github.com/ with your exact GitHub profile URL -->
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-zinc-300 transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subtle Copy Toast Notification -->
+    <div id="copy-toast" role="status" aria-live="polite"
+        class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs font-medium shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Email copied to clipboard: robinson.ar2007@gmail.com</span>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Interactive Project Category Filtering
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const projectItems = document.querySelectorAll('.project-item');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-zinc-800', 'text-zinc-100');
+                        t.classList.add('text-zinc-400');
+                    });
+
+                    tab.classList.add('active', 'bg-zinc-800', 'text-zinc-100');
+                    tab.classList.remove('text-zinc-400');
+
+                    const selectedFilter = tab.getAttribute('data-filter');
+
+                    projectItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (selectedFilter === 'all' || category === selectedFilter) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 3. Copy Email Button + Toast Notification (iFrame-safe fallback)
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyToast = document.getElementById('copy-toast');
+            const emailText = 'robinson.ar2007@gmail.com';
+            let toastTimeout;
+
+            copyEmailBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+                document.body.removeChild(tempInput);
+
+                copyToast.classList.remove('hidden');
+                copyToast.classList.add('flex');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    copyToast.classList.add('hidden');
+                    copyToast.classList.remove('flex');
+                }, 3000);
+            });
+
+            // 4. Subtle Scroll Reveal
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
